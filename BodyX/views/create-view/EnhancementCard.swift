@@ -15,9 +15,9 @@ struct EnhancementCard: View {
             Image(systemName: type.icon)
                 .font(.system(size: 44))
                 .foregroundColor(.blue)
-                .frame(height: 60)
+                .frame(width: 100, height: 60)
             
-            VStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(type.rawValue)
                     .font(.headline)
                     .foregroundColor(.primary)
@@ -25,8 +25,10 @@ struct EnhancementCard: View {
                 Text(type.subtitle)
                     .font(.caption)
                     .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            
+            Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 24)

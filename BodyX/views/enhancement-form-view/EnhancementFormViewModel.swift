@@ -12,7 +12,7 @@ import PhotosUI
 final class EnhancementFormViewModel: ObservableObject {
     @Published var selectedImage: UIImage?
     @Published var selectedLevel: EnhancementLevel = .medium
-    @Published var resultImage: UIImage?
+    @Published var resultImages: [UIImage] = []
     @Published var isProcessing = false
     @Published var showImagePicker = false
     @Published var showCamera = false
@@ -21,6 +21,8 @@ final class EnhancementFormViewModel: ObservableObject {
     let enhancementType: EnhancementType
     private let enhancementService = EnhancementService()
     private let photoService = PhotoService()
+    
+    private let numberOfResults = 2
         
     init(enhancementType: EnhancementType) {
         self.enhancementType = enhancementType
@@ -30,17 +32,26 @@ final class EnhancementFormViewModel: ObservableObject {
         guard let image = selectedImage else { return }
         
         isProcessing = true
-        resultImage = nil
+        resultImages = []
         error = nil
         
         Task {
             do {
-                let result = try await enhancementService.enhance(
-                    image: image,
-                    type: enhancementType,
-                    level: selectedLevel
-                )
-                self.resultImage = result
+                try await withThrowingTaskGroup(of: UIImage.self) { group in
+                    for _ in 0..<numberOfResults {
+                        group.addTask {
+                            try await self.enhancementService.enhance(
+                                image: image,
+                                type: self.enhancementType,
+                                level: self.selectedLevel
+                            )
+                        }
+                    }
+                    
+                    for try await result in group {
+                        self.resultImages.append(result)
+                    }
+                }
             } catch let apiError as EnhancementError {
                 self.error = apiError
             } catch {
@@ -50,11 +61,7 @@ final class EnhancementFormViewModel: ObservableObject {
         }
     }
     
-    func saveResult() async throws {
-        guard let image = resultImage else {
-            throw EnhancementError.noResultToSave
-        }
-        
+    func saveResult(_ image: UIImage) async throws {
         try await photoService.saveToPhotos(image)
     }
     
@@ -68,7 +75,7 @@ final class EnhancementFormViewModel: ObservableObject {
     }
     
     func clearResult() {
-        resultImage = nil
+        resultImages = []
         error = nil
     }
 }
