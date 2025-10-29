@@ -188,10 +188,6 @@ struct EnhancementFormView: View {
     }
 }
 
-private enum Constants {
-    static let resultSectionID = "resultSection"
-}
-
 
 #Preview {
     EnhancementFormView(enhancementType: .abs)
