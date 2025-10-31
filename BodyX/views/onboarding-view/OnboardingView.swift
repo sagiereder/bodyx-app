@@ -14,9 +14,8 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            viewModel.steps[viewModel.currentStep]
+            viewModel.steps[viewModel.currentStep].view
                 .transition(.opacity)
-                .padding()
 
             VStack {
                 if !viewModel.isLastStep {
@@ -32,11 +31,40 @@ struct OnboardingView: View {
                     }
                     .padding(.top, 8)
                     .padding(.horizontal)
+                    
+                    
                 }
 
                 Spacer()
+                
+                let currentStepData = viewModel.steps[viewModel.currentStep]
+                if currentStepData.title != nil || currentStepData.description != nil {
+                    VStack(spacing: 12) {
+                        if let title = currentStepData.title {
+                            Text(title)
+                                .font(.system(size: 30, weight: .bold))
+                                .foregroundStyle(.black)
+                            .multilineTextAlignment(.center)
+                            .background(.white.opacity(0.6))
+                            .padding(.horizontal)
 
-                VStack(spacing: 20) {
+                        }
+
+                        if let description = currentStepData.description {
+                            Text(description)
+                                .font(.system(size: 20, weight: .regular))
+                                .foregroundStyle(.black)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal)
+                        }
+                    }
+                    .padding(.vertical)
+                    .background(.white)
+                    .cornerRadius(15)
+
+                }
+
+                VStack {
                     if !viewModel.isLastStep {
                         Button(action: {
                             viewModel.nextStep()
@@ -50,7 +78,6 @@ struct OnboardingView: View {
                                 .cornerRadius(28)
                         }
                         .padding(.horizontal, 24)
-                        .padding(.bottom, 16)
                     }
                 }
                 .padding()
@@ -61,6 +88,13 @@ struct OnboardingView: View {
             if isCompleted {
                 dismiss()
             }
+        }
+        .onAppear() {
+            AnalyticsService.shared.logEvent(name: "start-step-0", parameters: [:])
+
+        }
+        .task {
+            await UserViewModel.shared.loadOfferings()
         }
     }
 }

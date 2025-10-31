@@ -9,10 +9,11 @@
 /* Begin PBXBuildFile section */
 		535A18382EB2455500A5E721 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 535A18372EB2455500A5E721 /* RevenueCat */; };
 		535A183A2EB2455500A5E721 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 535A18392EB2455500A5E721 /* RevenueCatUI */; };
+		535A18542EB27A4400A5E721 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = 535A18532EB27A4400A5E721 /* PostHog */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		535A17412E944A1100A5E721 /* BodyX.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BodyX.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		535A17412E944A1100A5E721 /* BodyX.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = BodyX.app; path = /Users/sagiereder/Desktop/bodyx/BodyX/build/Debug/BodyX.app; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -28,6 +29,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				535A18542EB27A4400A5E721 /* PostHog in Frameworks */,
 				535A183A2EB2455500A5E721 /* RevenueCatUI in Frameworks */,
 				535A18382EB2455500A5E721 /* RevenueCat in Frameworks */,
 			);
@@ -40,16 +42,7 @@
 			isa = PBXGroup;
 			children = (
 				535A17432E944A1100A5E721 /* BodyX */,
-				535A17422E944A1100A5E721 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		535A17422E944A1100A5E721 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				535A17412E944A1100A5E721 /* BodyX.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,6 +67,7 @@
 			packageProductDependencies = (
 				535A18372EB2455500A5E721 /* RevenueCat */,
 				535A18392EB2455500A5E721 /* RevenueCatUI */,
+				535A18532EB27A4400A5E721 /* PostHog */,
 			);
 			productName = BodyX;
 			productReference = 535A17412E944A1100A5E721 /* BodyX.app */;
@@ -105,9 +99,10 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				535A18362EB2455500A5E721 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				535A18522EB27A4400A5E721 /* XCRemoteSwiftPackageReference "posthog-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 535A17422E944A1100A5E721 /* Products */;
+			productRefGroup = 535A17382E944A1100A5E721;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -371,6 +366,14 @@
 				minimumVersion = 5.45.0;
 			};
 		};
+		535A18522EB27A4400A5E721 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.34.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -383,6 +386,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 535A18362EB2455500A5E721 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
 			productName = RevenueCatUI;
+		};
+		535A18532EB27A4400A5E721 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 535A18522EB27A4400A5E721 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

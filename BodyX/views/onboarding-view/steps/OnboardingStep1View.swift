@@ -6,25 +6,24 @@
 //
 
 import SwiftUI
+import AVKit
 
 struct OnboardingStep1View: View {
-    let bottomPadding: CGFloat = 15
+    @State private var player: AVPlayer?
     
     var body: some View {
-        ZStack {
-            GeometryReader {
-                geometry in
-                let height = geometry.size.height
-                let width = geometry.size.width
-                
-                Image(systemName: "photo.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: width, height: height - bottomPadding)
-                    .clipped()
-                    .padding(.bottom, bottomPadding)
+        VideoPlayer(player: player)
+            .scaledToFill()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea()
+            .padding(.leading, -100)
+            .onAppear {
+                if let url = Bundle.main.url(forResource: "transisiton_1", withExtension: "mp4") {
+                    player = AVPlayer(url: url)
+                    player?.play()
+                }
             }
-        }
+            .disabled(true)
     }
 }
 

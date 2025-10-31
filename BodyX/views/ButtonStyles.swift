@@ -10,12 +10,14 @@ import SwiftUI
 // MARK: - Secondary Button Style
 
 struct SecondaryButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) var colorScheme
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding()
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(.systemGray6))
+                    .fill(colorScheme == .dark ? Color(.systemGray5) : Color(.systemGray6))
             )
             .foregroundColor(.primary)
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)

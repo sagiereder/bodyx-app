@@ -7,10 +7,13 @@
 
 import SwiftUI
 import SwiftData
+import RevenueCat
 
 @main
 struct BodyXApp: App {
-    var sharedModelContainer: ModelContainer = {
+    @ObservedObject private var userModel = UserViewModel.shared
+
+    private var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
         ])
@@ -22,10 +25,30 @@ struct BodyXApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    init() {
+        if Constants.isBillingActive {
+            Purchases.logLevel = .info
+            
+            Purchases.configure(
+                with: Configuration.Builder(withAPIKey: Constants.apiKey)
+                    .with(storeKitVersion: .storeKit2)
+                    .build()
+            )
+            
+            Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
+            
+            Purchases.shared.delegate = PurchasesDelegateHandler.shared
+        }
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if userModel.subscriptionActive {
+                ContentView()
+            } else {
+                OnboardingView()
+            }
         }
         .modelContainer(sharedModelContainer)
     }

@@ -6,22 +6,17 @@
 //
 
 import SwiftUI
+import RevenueCatUI
 
 struct OnboardingStep3View: View {
     var body: some View {
-        ZStack {
-            VStack {
-                Text("Step 3")
-                    .font(.system(size: 48, weight: .bold))
-                    .foregroundColor(.white)
-                Text("To be implemented")
-                    .font(.system(size: 20))
-                    .foregroundColor(.white.opacity(0.8))
-            }
-        }
+        PaywallView()
     }
 }
 
 #Preview {
     OnboardingStep3View()
+        .task {
+            await UserViewModel.shared.loadOfferings()
+        }
 }
