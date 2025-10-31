@@ -260,11 +260,11 @@ private struct FeatureRow: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 20) {
-                Link("Terms", destination: URL(string: "https://getcalorieai.com/terms-of-service")!)
+                Link("Terms", destination: URL(string: "https://bodyx.app/terms-of-service")!)
                     .foregroundColor(.blue)
                     .underline()
                 
-                Link("Privacy", destination: URL(string: "https://getcalorieai.com/privacy-policy")!)
+                Link("Privacy", destination: URL(string: "https://bodyx.app/privacy-policy")!)
                     .foregroundColor(.blue)
                     .underline()
                 

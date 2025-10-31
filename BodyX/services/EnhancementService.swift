@@ -12,7 +12,7 @@ final class EnhancementService {
     private let session: URLSession
     
     init(
-        baseURL: String = "http://192.168.86.28:3000",
+        baseURL: String = Constants.serverUrl,
         session: URLSession = .shared
     ) {
         self.baseURL = baseURL

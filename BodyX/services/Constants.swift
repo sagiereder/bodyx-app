@@ -9,7 +9,7 @@ import Foundation
 
 
 struct Constants {
-    static let serverUrl = "https://api.getcalorieai.com"
+    static let serverUrl = "https://api.bodyx.app"
     
     static let posthogApiKey = "phc_YbPXooDK2NQkpfDsiTE4i8S79fDDxRQp5n42mIKh7Wx"
     
